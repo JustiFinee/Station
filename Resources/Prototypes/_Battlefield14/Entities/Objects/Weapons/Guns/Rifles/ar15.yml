@@ -468,8 +468,8 @@
     - SemiAuto
     - Burst
     selectedMode: Burst
-    burstFireRate: 16
-    burstCooldown: 0.3
+    burstFireRate: 9.5
+    burstCooldown: 0.35
     fireRate: 5
   - type: WieldedCrosshair
     rsi:

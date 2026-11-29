@@ -45,6 +45,7 @@ namespace Content.Client.Stylesheets
                     $"/Fonts/NotoSans/NotoSansSymbols-{sv}.ttf",
                     "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf",
                     "/Fonts/NotoSans/NotoSansSC-Regular.ttf",
+                    "/Fonts/unifont-17.0.03.otf",
                 },
                 size
             );
@@ -60,6 +61,7 @@ namespace Content.Client.Stylesheets
                     $"/Fonts/NotoSans/NotoSansSymbols-Regular.ttf",
                     "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf",
                     "/Fonts/NotoSans/NotoSansSC-Regular.ttf",
+                    "/Fonts/unifont-17.0.03.otf",
                 },
                 size
             );

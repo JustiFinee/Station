@@ -92,7 +92,7 @@
     blocking: 100
   - type: ExtendDescription # BF14
     descriptionList:
-      - description: Firing a weapon within half a tile will fire over their shoulder.
+      - description: При стрельбе из оружия на расстоянии до половины клетки выстрел будет произведен через плечо.
         color: "#4f94ad"
         requireDetailRange: true
   - type: JumpAbility # BF14
