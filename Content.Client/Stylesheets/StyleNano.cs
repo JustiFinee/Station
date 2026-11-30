@@ -1,5 +1,7 @@
+using System;
 using System.Linq;
 using System.Numerics;
+using System.Text;
 using Content.Client.ContextMenu.UI;
 using Content.Client.Examine;
 using Content.Client.PDA;
@@ -14,6 +16,7 @@ using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
+using Robust.Shared.Maths;
 using static Robust.Client.UserInterface.StylesheetHelpers;
 
 namespace Content.Client.Stylesheets
@@ -48,8 +51,9 @@ namespace Content.Client.Stylesheets
                     "/Fonts/unifont-17.0.03.otf",
                 },
                 size
-            );
+            ).WithoutLf();
         }
+
         public static Font NotoStack2ElectricBoogaloo(this IResourceCache resCache, string path = "/Fonts/NotoSans/NotoSans-Regular.ttf", int size = 10)
         {
             return resCache.GetFont
@@ -64,9 +68,42 @@ namespace Content.Client.Stylesheets
                     "/Fonts/unifont-17.0.03.otf",
                 },
                 size
-            );
+            ).WithoutLf();
         }
         // Goobstation - ZH text support end
+
+        public static Font WithoutLf(this Font font) => new NoLfFont(font);
+
+        private sealed class NoLfFont : Font
+        {
+            private readonly Font _inner;
+
+            public NoLfFont(Font inner)
+            {
+                _inner = inner;
+            }
+
+            public override int GetAscent(float scale) => _inner.GetAscent(scale);
+            public override int GetDescent(float scale) => _inner.GetDescent(scale);
+            public override int GetHeight(float scale) => _inner.GetHeight(scale);
+            public override int GetLineHeight(float scale) => _inner.GetLineHeight(scale);
+
+            public override CharMetrics? GetCharMetrics(Rune rune, float scale, bool fallback)
+            {
+                if (rune.Value is '\n' or '\r')
+                    return null;
+
+                return _inner.GetCharMetrics(rune, scale, fallback);
+            }
+
+            public override float DrawChar(DrawingHandleBase handle, Rune rune, Vector2 baselinePos, float scale, Color color, bool fallback)
+            {
+                if (rune.Value is '\n' or '\r')
+                    return 0f;
+
+                return _inner.DrawChar(handle, rune, baselinePos, scale, color, fallback);
+            }
+        }
     }
     // STLYE SHEETS WERE A MISTAKE. KILL ALL OF THIS WITH FIRE
     public sealed class StyleNano : StyleBase
